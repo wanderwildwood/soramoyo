@@ -102,7 +102,7 @@
             android:authorities="com.wanderwildwood.soramoyo.alarm"
             android:exported="true" />
 
-        <!-- Today's weather in plain words, for one other app of ours alone. -->
+        <!-- Today's weather in plain words, for two other apps of ours alone (Wander and Log). -->
         <provider
             android:name=".glance.ForTheWalk"
             android:authorities="com.wanderwildwood.soramoyo.sanpo"

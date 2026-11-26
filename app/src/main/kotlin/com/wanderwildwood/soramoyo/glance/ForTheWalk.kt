@@ -8,7 +8,7 @@ import android.net.Uri
 import com.wanderwildwood.soramoyo.alerts.AlertNotices
 
 /**
- * Today's weather in plain words for one other app of ours ([READER]): clear, fog, rain or snow, and
+ * Today's weather in plain words for two other apps of ours ([READERS]: Wander and Log): clear, fog, rain or snow, and
  * whether rain or snow starts or stops in the next hours. After those: the wind and gusts now in m/s,
  * the moon's phase now (0 new, 0.5 full) and today's moonrise and moonset (-1 for none), the kind of
  * the most significant Weather Service alert in force (none, heat, winter_storm, smoke or other; never
@@ -35,7 +35,7 @@ class ForTheWalk : ContentProvider() {
         sortOrder: String?,
     ): Cursor? {
         val context = context ?: return null
-        if (!isSignedReader(context, callingPackage, READER, READER_CERT_SHA256)) return null
+        if (READERS.none { (pkg, cert) -> isSignedReader(context, callingPackage, pkg, cert) }) return null
         val cursor = MatrixCursor(COLUMNS)
         try {
             Weather.lines(context)                                   // renews a stale fetch, for next time
@@ -72,6 +72,13 @@ class ForTheWalk : ContentProvider() {
 
         /** SHA-256 of the certificate Wander's releases are signed with, lower-case hex. */
         const val READER_CERT_SHA256 = "b008d5c158fee6e0358b969b976e03270670251b1f07b8f10e5affb6e59c74e8"
+
+        /** Log (the game), which reads the same answer for the weather at its log; its release certificate's SHA-256. */
+        const val LOG = "com.wanderwildwood.kuchiki"
+        const val LOG_CERT_SHA256 = "e274ff6c1a59ba32785e35058cbc42813ede16e02cf9f619409188e71e4b7168"
+
+        /** Each app this answers, with the one certificate it must be signed with. */
+        val READERS = listOf(READER to READER_CERT_SHA256, LOG to LOG_CERT_SHA256)
         /** The first three as they always were; the rest only ever added after them. */
         internal val COLUMNS = arrayOf(
             "sky", "change", "minutes",
