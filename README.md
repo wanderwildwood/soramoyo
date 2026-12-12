@@ -165,6 +165,9 @@ you are), so the weather in its wood follows the real one. Sky answers only an a
 Wander's own release certificate, from what it has already fetched; nothing is fetched for
 Wander alone.
 
+With Log installed, its fallen redwood can ask the same question and is answered the same way,
+only when it carries Log's own release certificate, so the weather at its log follows the real one.
+
 With [Time](https://github.com/wanderwildwood/tokei) installed and its setting for it switched
 on, an alarm ringing shows the same first line: the temperature, the sky and the day's high and
 low. That line goes to Time alone, and only when Time asks.
