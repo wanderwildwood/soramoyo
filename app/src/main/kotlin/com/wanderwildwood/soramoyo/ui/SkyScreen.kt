@@ -55,7 +55,6 @@ import androidx.compose.ui.unit.sp
 import com.mudita.mmd.components.buttons.OutlinedButtonMMD
 import com.mudita.mmd.components.divider.HorizontalDividerMMD
 import com.mudita.mmd.components.text.TextMMD
-import com.mudita.mmd.components.top_app_bar.TopAppBarMMD
 import com.wanderwildwood.soramoyo.R
 import com.wanderwildwood.soramoyo.almanac.Almanac
 import com.wanderwildwood.soramoyo.forecast.DaySummary
