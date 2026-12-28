@@ -85,6 +85,7 @@ fun SettingsScreen(
     onSecond: (Place?) -> Unit,
     onUnits: (Units.Choice) -> Unit,
 ) {
+    val context = LocalContext.current
     var aboutOpen by rememberSaveable { mutableStateOf(false) }
     var stationOpen by rememberSaveable { mutableStateOf(false) }
     var placeOpen by rememberSaveable { mutableStateOf(false) }
@@ -140,8 +141,7 @@ fun SettingsScreen(
                     onClick = { unitsOpen = true },
                 )
             }
-            item {
-                val context = LocalContext.current
+            if (DarkMode.ownSwitch(context)) item {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
