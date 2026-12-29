@@ -1,6 +1,6 @@
 # Sky — Privacy Policy
 
-Version 0.13.14. Last reviewed 18 November 2026.
+Version 0.13.14. Last updated 29 December 2026.
 
 ## The short version
 
@@ -108,6 +108,12 @@ Sky connects to Open-Meteo, RainViewer, the US National Weather Service, KDE's a
 
 If you point Sky at a server of your own, what that server keeps is yours to manage.
 <!-- /shared-about privacy section -->
+
+<!-- shared-about legal section -->
+## How long data is kept
+
+What the app keeps on this phone stays until you delete it, clear the app's data in Android's settings or uninstall the app. Anything saved, shared or synced outside the app stays there until it is removed there. How long a service or a server keeps a request is set by whoever runs it.
+<!-- /shared-about legal section -->
 
 ## Changes
 
