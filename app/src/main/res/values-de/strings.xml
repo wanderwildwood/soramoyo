@@ -465,6 +465,7 @@
     <string name="privacy_basis_title">Rechtsgrundlage und Speicherdauer</string>
     <string name="privacy_basis">Die App gibt keine personenbezogenen Daten an den Entwickler weiter, daher braucht der Entwickler dafür keine Rechtsgrundlage nach der DSGVO. Was die App auf diesem Telefon tut, tut sie für dich und zu deinem eigenen Gebrauch. Wenn sie einen Dienst oder einen Server anspricht, dann um eine Funktion bereitzustellen, die du nutzt (Art. 6 Abs. 1 lit. b DSGVO).</string>
     <string name="privacy_kept">Was die App auf diesem Telefon speichert, bleibt, bis du es löschst, die Daten der App in den Android-Einstellungen löschst oder die App deinstallierst. Was außerhalb der App gespeichert, geteilt oder synchronisiert wurde, bleibt dort, bis es dort entfernt wird. Wie lange ein Dienst oder ein Server eine Anfrage speichert, bestimmt, wer ihn betreibt.</string>
+    <string name="privacy_home">Wenn Home, der Launcher des Autors, auf dem Telefon ist, folgt die App dessen Schalter für den Dunkelmodus. Sie fragt Home nur, ob der Dunkelmodus an ist, und die Antwort bleibt auf dem Telefon.</string>
     <string name="legal_updated">Zuletzt aktualisiert am 29. Dezember 2026.</string>
     <!-- /shared-about -->
     <string name="settings_dark">Dunkelmodus</string>
