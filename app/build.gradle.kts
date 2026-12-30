@@ -18,8 +18,8 @@ android {
         // that: Supernote's tablets run Android 11 (API 30), and it installs there too.
         minSdk = 30
         targetSdk = 31
-        versionCode = 87
-        versionName = "0.13.25"
+        versionCode = 88
+        versionName = "0.13.26"
     }
 
     // A real keystore in signing/ signs every build type when it is present, so the
