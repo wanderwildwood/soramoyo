@@ -16,7 +16,10 @@ import com.wanderwildwood.soramoyo.location.Places
 import com.wanderwildwood.soramoyo.station.Source
 import com.wanderwildwood.soramoyo.station.Stations
 import com.wanderwildwood.soramoyo.station.Units
+import com.wanderwildwood.soramoyo.ui.MARKS
 import com.wanderwildwood.soramoyo.ui.conditionFor
+import com.wanderwildwood.soramoyo.ui.isNight
+import com.wanderwildwood.soramoyo.ui.weatherFor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -53,12 +56,16 @@ class NowOnLockScreen : GlanceProvider() {
 
     override fun lines(context: Context): List<Line> = Weather.lines(context)
 
-    /** Glance asking for the weather to be brought up to date, and waiting until it is. */
+    /**
+     * Glance asking for the weather to be brought up to date, and waiting until it is; or for the
+     * drawing of the weather in the lines, for its sleep screen.
+     */
     override fun call(method: String, arg: String?, extras: Bundle?): Bundle? {
-        if (method != Weather.REFRESH) return null
+        if (method != Weather.REFRESH && method != Weather.DRAWING) return null
         // The same check as the lines: Glance's name AND its release certificate.
         if (!fromGlance(context ?: return null)) return null
         val context = context?.applicationContext ?: return null
+        if (method == Weather.DRAWING) return if (enabled(context)) Weather.drawing(context) else null
         if (enabled(context)) Weather.refreshAndWait(context)
         return null
     }
@@ -70,6 +77,7 @@ class NowOnLockScreen : GlanceProvider() {
  */
 internal object Weather {
     const val REFRESH = "refresh"
+    const val DRAWING = "drawing"
 
     /** The last lines, at once; a new fetch is started if they are more than half an hour old. */
     fun lines(context: Context): List<GlanceProvider.Line> {
@@ -79,6 +87,21 @@ internal object Weather {
         return (0 until rows.length()).map { i ->
             val o = rows.getJSONObject(i)
             GlanceProvider.Line(text = o.getString("text"), lead = o.optString("lead").takeIf { it.isNotEmpty() })
+        }
+    }
+
+    /**
+     * The sky of the last lines as this app draws it, on a grid of 48: `paths` is SVG path data in
+     * drawing order, and where `filled` is true the inside is the colour of the page, to hide what
+     * is behind it. Null when no weather is known.
+     */
+    fun drawing(context: Context): Bundle? {
+        val c = cache(context)
+        if (!c.contains(CODE)) return null
+        val mark = MARKS.getValue(weatherFor(c.getInt(CODE, 0), c.getBoolean(NIGHT, false)))
+        return Bundle().apply {
+            putStringArray("paths", Array(mark.size) { mark[it].first })
+            putBooleanArray("filled", BooleanArray(mark.size) { mark[it].second })
         }
     }
 
@@ -154,6 +177,8 @@ internal object Weather {
         val minutesTo = { at: LocalDateTime -> java.time.Duration.between(Instant.now(), predicted.instantOf(at)).toMinutes() }
         cache(context).edit()
             .putString(SKY, sky)
+            .apply { if (code == null) remove(CODE) else putInt(CODE, code) }
+            .putBoolean(NIGHT, isNight(LocalDateTime.now(predicted.clock), predicted.days))
             .putString(CHANGE, when (change) { is Change.From -> "starts"; is Change.Until -> "stops"; else -> "" })
             .putLong(CHANGE_IN, when (change) { is Change.From -> minutesTo(change.at); is Change.Until -> minutesTo(change.at); else -> -1L })
             .putBoolean(CHANGE_SNOW, (change as? Change.From)?.snow ?: false)
@@ -242,6 +267,8 @@ internal object Weather {
     }
 
     private const val SKY = "sky"
+    private const val CODE = "code"
+    private const val NIGHT = "night"
     private const val CHANGE = "change"
     private const val CHANGE_IN = "change_in"
     private const val CHANGE_AT = "change_at"

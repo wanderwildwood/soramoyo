@@ -37,7 +37,7 @@ enum class Weather(val label: String) {
 }
 
 /** Each mark as (path data, whiteFill) in drawing order. */
-private val MARKS: Map<Weather, List<Pair<String, Boolean>>> = mapOf(
+internal val MARKS: Map<Weather, List<Pair<String, Boolean>>> = mapOf(
     Weather.CLEAR to listOf(
         "M16 24 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0 Z" to false,
         "M37.5 24.0 L42.5 24.0 M33.5 33.5 L37.1 37.1 M24.0 37.5 L24.0 42.5 M14.5 33.5 L10.9 37.1 M10.5 24.0 L5.5 24.0 M14.5 14.5 L10.9 10.9 M24.0 10.5 L24.0 5.5 M33.5 14.5 L37.1 10.9" to false,
