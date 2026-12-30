@@ -231,7 +231,9 @@ private fun TodayTab(state: SkyState, onAllowLocation: () -> Unit, onAlerts: () 
     // in settings; nothing here asks for one.
     val noStation = state.stationTrouble == StationTrouble.NOT_SET
     // A station that is set but cannot be reached, with nothing recent from it to show.
-    val fallback = !noStation && stationGone(state)
+    // Or one that answers for sensors that have gone quiet: a gateway goes on answering when the
+    // batteries outside are flat.
+    val fallback = !noStation && (stationGone(state) || sensorsSilent(state))
     // No rail here: it took a strip off the right of every row, and Today is read top down
     // with a swipe, a page of whole rows at a time.
     // The day in a few words, and the next two hours' rain; each is left out when the forecast
@@ -337,7 +339,7 @@ private fun TodayColumn(
                     Column {
                         Estimate(current, state, wide)
                         TextMMD(
-                            text = stringResource(R.string.sky_station_fallback),
+                            text = stringResource(if (sensorsSilent(state)) R.string.sky_sensors_fallback else R.string.sky_station_fallback),
                             style = MaterialTheme.typography.labelSmall,
                             modifier = Modifier.padding(bottom = 12.dp),
                         )
@@ -367,7 +369,7 @@ private fun TodayColumn(
 
         // Measured if there is a station, else the forecast's estimate of the same things.
         val rows = if (fallback && current != null) {
-            asReading(current, state.metric)
+            asReading(current, state.metric).withRestOf(state.reading.takeIf { sensorsSilent(state) })
         } else {
             state.reading ?: current?.takeIf { noStation }?.let { asReading(it, state.metric) }
         }
@@ -473,7 +475,8 @@ private fun Estimate(current: Current, state: SkyState, wide: Boolean) {
             unit = if (metric) "C" else "F",
             feelsLike = current.feelsLike?.roundToInt(),
             humidity = current.humidity,
-            pressure = null,
+            // A gateway measures the pressure indoors, so it has it still when the sensors outside are silent.
+            pressure = state.reading?.takeIf { sensorsSilent(state) }?.pressure?.let { "${it.text} ${it.unit}" },
             windSpeed = current.windSpeed?.roundToInt(),
             windUnit = speed,
             windFrom = current.windFrom,
@@ -496,6 +499,19 @@ private fun stationGone(state: SkyState): Boolean =
         (state.reading == null || System.currentTimeMillis() - state.readAt > STALE_MS)
 
 private const val STALE_MS = 60 * 60 * 1000L
+
+/** Whether the station answered, but with no temperature: its outdoor sensor is out of power or out of reach. */
+internal fun sensorsSilent(state: SkyState): Boolean =
+    state.stationTrouble == StationTrouble.NONE && state.reading != null && state.reading.temperature == null
+
+/** The estimate with what the station does still measure (a rain gauge or a soil probe of its own) in its place. */
+internal fun StationReading.withRestOf(station: StationReading?): StationReading = if (station == null) this else copy(
+    rainToday = station.rainToday,
+    rainRate = station.rainRate,
+    raining = station.raining,
+    uvIndex = station.uvIndex,
+    soilMoisture = station.soilMoisture,
+)
 
 /** The forecast's estimate, in the shape a station's reading has, so it gets the same rows. */
 private fun asReading(c: Current, metric: Boolean): StationReading {

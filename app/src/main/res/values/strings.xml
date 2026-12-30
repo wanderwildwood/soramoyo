@@ -159,6 +159,8 @@
     <string name="sky_estimate_at">Estimate for %1$s</string>
     <!-- Under the forecast's estimate, when a station is set but cannot be reached. -->
     <string name="sky_station_fallback">The station is not answering, so this is the forecast\'s estimate.</string>
+    <!-- The same, when the station answers but its outdoor sensor does not report to it. -->
+    <string name="sky_sensors_fallback">The station\'s outdoor sensor has gone quiet, so this is the forecast\'s estimate. Its battery may be empty.</string>
     <string name="sky_air">Air quality</string>
     <!-- The scale the air-quality figure is on, written beside it as a unit -->
     <string name="sky_air_us">US AQI</string>
