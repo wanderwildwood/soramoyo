@@ -1,6 +1,6 @@
 # Sky — Privacy Policy
 
-Version 0.13.14. Last updated 29 December 2026.
+Version 0.13.14. Last updated 30 December 2026.
 
 ## The short version
 
@@ -60,7 +60,7 @@ On the phone, Sky asks Home (`com.wanderwildwood.iori`), when it is installed, w
 
 To four other apps of the author's, each answered only when it carries that app's own release certificate:
 
-- **Glance** (`com.wanderwildwood.hitome`), the lock-screen app: the weather lines above are handed to Glance, to show on the lock screen, where anyone holding the phone can read them. When the lock screen is looked at and the last forecast is more than half an hour old, Sky fetches a new one from the same hosts, for your chosen place or the phone's rounded position. Settings, The weather on the lock screen, turns it off.
+- **Glance** (`com.wanderwildwood.hitome`), the lock-screen app: the weather lines above, and Sky's drawing of the sky, are handed to Glance, to show on the lock screen and, if you choose Glance for it, on KompaktOS's sleep screen, where anyone holding the phone can read them. When the lock screen is looked at and the last forecast is more than half an hour old, Sky fetches a new one from the same hosts, for your chosen place or the phone's rounded position. Settings, The weather on the lock screen, turns it off.
 - **Time** (`com.wanderwildwood.tokei`), the alarm clock: with its weather line switched on in Time's own settings, Time can ask Sky for one short line of weather to show on its ringing screen. Sky fetches it the same way, for the same place, and hands it to Time and nothing else.
 - **Wander** (`com.wanderwildwood.sanpo`), the author's walking game: it can ask Sky what the sky is doing so the weather in its wood follows the real one. It is handed the sky (clear, fog, rain or snow, and whether rain or snow starts or stops in the next hours), the wind and gusts, the moon's phase and today's moonrise and moonset, the kind of the most significant US weather alert in force (none, heat, winter storm, smoke or other; never its text), whether heavy snow is falling or due, the snow over the next day, and the hemisphere (north, south or tropic; never where). It all comes from what Sky has already fetched, from the last forecast, and nothing is fetched for it alone. If the last forecast is older than half an hour, it is renewed for next time and Wander does without.
 - **Log** (`com.wanderwildwood.kuchiki`), the author's game of a fallen redwood: it can ask Sky the same question Wander asks, so the weather at its log follows the real one, and it is handed the same answer, from what Sky has already fetched, on the same terms. Nothing is fetched for it alone.

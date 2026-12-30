@@ -157,7 +157,8 @@ With [Glance](https://github.com/wanderwildwood/hitome) installed, the weather a
 the lock screen: the temperature, the day's high and low, and when rain is likely. Looking at
 the lock screen fetches the forecast the same way opening the app does, at most once every half
 hour, and nothing runs on a timer. Settings → The weather on the lock screen turns it off; the
-lines go to Glance alone.
+lines go to Glance alone. On KompaktOS, where
+Glance can also be the sleep screen, Sky hands it the drawing of the sky as well.
 
 With Wander installed, its walking game can ask what the sky is doing (clear, fog, rain or
 snow, the wind, the moon, how fast the pressure is falling, and the kind of the most serious US alert, never its text or where
